@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tribal Agriculture Management Portal - AP</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f2f2f2}
+  header{background:#1a5d1a;color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+  header h1{font-size:20px}
+  header button{background:#ffcc00;border:none;padding:8px 15px;border-radius:5px;font-weight:bold;cursor:pointer}
+  .hero{display:flex;flex-wrap:wrap;background:white;margin:15px;border-radius:10px;overflow:hidden}
+  .hero-left{flex:1.2;min-width:300px}
+  .hero-left img{width:100%;height:100%;object-fit:cover;min-height:300px}
+  .hero-right{flex:1;min-width:300px;padding:20px;background:#fff8e1}
+  .hero-right h2{color:#1a5d1a;margin-bottom:10px}
+  .hero-right p{line-height:1.6;font-size:15px}
+  .hero-right ul{margin:15px 0 0 20px}
+  .section{margin:15px;background:white;padding:20px;border-radius:10px}
+  .section h2{color:#1a5d1a;margin-bottom:15px;border-left:5px solid #ffcc00;padding-left:10px}
+  .cards{display:flex;flex-wrap:wrap;gap:15px}
+  .card{flex:1;min-width:200px;background:#e8f5e9;padding:20px;border-radius:10px;text-align:center}
+  .card h3{margin-bottom:8px}
+  .card button{background:#1a5d1a;color:white;border:none;padding:10px 15px;border-radius:5px;margin-top:10px;cursor:pointer;width:100%}
+  input,select{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px}
+  .btn{background:#ff6f00;color:white;border:none;padding:12px;border-radius:5px;width:100%;font-size:16px;font-weight:bold;cursor:pointer}
+  footer{background:#1a5d1a;color:white;text-align:center;padding:15px;margin-top:15px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌾 Tribal Agriculture Management Portal | AP</h1>
+  <button onclick="changeLang()">Telugu / English</button>
+</header>
+
+<div class="hero">
+  <div class="hero-left">
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800" alt="Tribal Village">
+  </div>
+  <div class="hero-right">
+    <h2>Government Schemes in India</h2>
+    <p><b>About:</b> Tribal farmers kosam Andhra Pradesh Government schemes anni okate chota.</p>
+    <h3 style="margin-top:15px">Eligibility:</h3>
+    <ul>
+      <li>Must be a resident of Andhra Pradesh</li>
+      <li>Must belong to Scheduled Tribe (ST) community</li>
+      <li>Must have ST Caste Certificate</li>
+      <li>Must have Aadhaar Card, Ration Card, Income Certificate</li>
+      <li>Must have Aadhaar-linked Bank Account for DBT</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Our Schemes</h2>
+  <div class="cards">
+    <div class="card"><h3>🌱 Agriculture</h3><p>Seeds, Fertilizer Subsidy, Crop Loans</p><button onclick="apply('Agriculture')">Apply Now</button></div>
+    <div class="card"><h3>📚 Education</h3><p>Scholarship, Hostel, Books</p><button onclick="apply('Education')">Apply Now</button></div>
+    <div class="card"><h3>🏥 Health</h3><p>Arogyasri, Health Card</p><button onclick="apply('Health')">Apply Now</button></div>
+    <div class="card"><h3>🛣️ Roads & Housing</h3><p>House Scheme, Road Facility</p><button onclick="apply('Housing')">Apply Now</button></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Farmer Registration Form</h2>
+  <input type="text" id="name" placeholder="Full Name / Peru">
+  <input type="text" placeholder="Aadhaar Number">
+  <input type="text" placeholder="Village / Mandal / District">
+  <select>
+    <option>Crop Select Cheyandi</option>
+    <option>Paddy - Vari</option>
+    <option>Ragi - Ragi</option>
+    <option>Coffee</option>
+    <option>Turmeric - Pasupu</option>
+  </select>
+  <input type="text" placeholder="Land in Acres - Entha Bhoomi?">
+  <button class="btn" onclick="submitForm()">SUBMIT / REGISTER</button>
+  <p id="msg" style="margin-top:10px;color:green;font-weight:bold;text-align:center"></p>
+</div>
+
+<div class="section">
+  <h2>Check Application Status</h2>
+  <input type="text" id="statusId" placeholder="Application ID Enter Cheyandi">
+  <button class="btn" onclick="checkStatus()">CHECK STATUS</button>
+  <p id="statusMsg" style="margin-top:10px;text-align:center;font-weight:bold"></p>
+</div>
+
+<footer>
+  <p>Helpline: 1800-XXX-XXX | Tribal Welfare Dept, Andhra Pradesh</p>
+</footer>
+
+<script>
+function apply(scheme){
+  alert(scheme + " Scheme ki Apply chesthunnaru. Kindha form fill cheyandi King!");
+  window.scrollTo(0, 600);
+}
+function submitForm(){
+  let name = document.getElementById('name').value;
+  if(name == ""){ alert("Name enter cheyandi!"); return; }
+  document.getElementById('msg').innerText = "Thank You " + name + "! Mee Registration Success Ayindi. ID: AP2026" + Math.floor(Math.random()*10000);
+}
+function checkStatus(){
+  let id = document.getElementById('statusId').value;
+  if(id == ""){ alert("ID enter cheyandi!"); return; }
+  document.getElementById('statusMsg').innerText = "Mee Application " + id + " - Under Verification lo undi...";
+}
+function changeLang(){
+  alert("Telugu Version Soon! Ippudu English lo undi.");
+}
+</script>
+
+</body>
+</html>
